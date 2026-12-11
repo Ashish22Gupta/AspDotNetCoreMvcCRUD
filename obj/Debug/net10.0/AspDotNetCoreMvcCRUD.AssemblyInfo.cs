@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AspDotNetCoreMvcCRUD")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56a20851843e2b45ac44b5ac71deb434d2c09744")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fdbac8bebe7eb0b915da2714082fdff144db8e0c")]
 [assembly: System.Reflection.AssemblyProductAttribute("AspDotNetCoreMvcCRUD")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AspDotNetCoreMvcCRUD")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

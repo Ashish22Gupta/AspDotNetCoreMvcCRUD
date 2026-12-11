@@ -25,4 +25,21 @@ public class GuestRepository{
         conn.Open();
         cmd.ExecuteNonQuery();
     }
+    public List<Guest> GetAll(){
+        var guest = new List<Guest>();
+        const string sql = @"Select Id, Name, Email, DOB from Guests Order By Id DESC";
+        using var conn = new SqlConnection(_connectionString);
+        using var cmd =  new SqlCommand(sql,conn);
+        conn.Open();
+        var reader = cmd.ExecuteReader();
+        while(reader.Read()){
+            guest.Add(new Guest{
+                Id = reader.GetInt32(reader.GetOrdinal("Id")),
+                Name = reader.GetString(reader.GetOrdinal("Name")),
+                Email = reader.GetString(reader.GetOrdinal("Email")),
+                DOB = reader.GetDateTime(reader.GetOrdinal("DOB"))
+            });
+        }
+        return guest;
+    }
 }

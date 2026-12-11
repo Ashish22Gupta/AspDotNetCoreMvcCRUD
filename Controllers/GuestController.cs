@@ -29,4 +29,10 @@ public class GuestController: Controller{
         TempData["Success"] = "User Registered Successfully";
         return RedirectToAction(nameof(Register));
     }
+
+    [HttpGet]
+    public IActionResult Index(){
+        List<Guest> guests = _repo.GetAll();
+        return View(guests);
+    }
 }

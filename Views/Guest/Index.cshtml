@@ -1,0 +1,43 @@
+@model List<AspDotNetCoreMvcCRUD.Models.Guest>
+@{
+    ViewData["Title"] = "All Guests";
+}
+@if(TempData["Success"]!=null){
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<a asp-action="Register" class="btn btn-secondary mb-3">+ Add New Guest</a>
+
+@if(Model.Count==0){
+    <p class="text-danger">No Guest Register Yet!</p>
+}
+else{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>DOB</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var g in Model){
+            <tr>
+                <td>@g.Id</td>
+                <td>@g.Name</td>
+                <td>@g.Email</td>
+                <td>@g.DOB.ToString("dd MMM yyyy")</td>
+                <td>
+                    <a class="btn btn-secondary">Edit</a>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial"/>
+}
