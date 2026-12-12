@@ -30,7 +30,7 @@ else{
                 <td>@g.Email</td>
                 <td>@g.DOB.ToString("dd MMM yyyy")</td>
                 <td>
-                    <a class="btn btn-secondary">Edit</a>
+                    <a asp-action="Edit" asp-route-id="@g.Id" class="btn btn-secondary">Edit</a>
                 </td>
             </tr>
             }
