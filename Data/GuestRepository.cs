@@ -83,4 +83,14 @@ public class GuestRepository{
         int rowsAffected = cmd.ExecuteNonQuery();
         return rowsAffected > 0;
     }
+
+    public bool Delete(int id){
+        const string sql = "Delete from Guests where Id=@Id";
+        using var conn = new SqlConnection(_connectionString);
+        using var cmd = new SqlCommand(sql,conn);
+        cmd.Parameters.Add("@Id",SqlDbType.Int).Value=id;
+        conn.Open();
+        int rowsAffected = cmd.ExecuteNonQuery();
+        return rowsAffected > 0;
+    }
 }

@@ -67,4 +67,23 @@ public class GuestController: Controller{
         TempData["Success"] = "Guest Updated Successfully!";
         return RedirectToAction(nameof(Index));
     }
+
+    [HttpGet]
+    public IActionResult Delete(int id){
+        Guest? guest = _repo.GetById(id);
+        if(guest==null){
+            return NotFound();
+        }
+        return View(guest);
+    }
+
+    [HttpPost,ActionName("Delete")]
+    public IActionResult DeleteGuest(int id){
+        bool Deleted = _repo.Delete(id);
+        if(!Deleted){
+            return NotFound();
+        }
+        TempData["Success"] = "Guest Deleted Successfully";
+        return RedirectToAction(nameof(Index));
+    }
 }

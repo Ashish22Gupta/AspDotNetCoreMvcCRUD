@@ -1,0 +1,26 @@
+@model AspDotNetCoreMvcCRUD.Models.Guest;
+@{
+    ViewData["Title"] = "Delete Guest";
+}
+
+<h2>Delete Guest</h2>
+<div class="alert alert-warning">Are You Sure You Want to Delete this Guest?</div>
+
+<dl class="row">
+    <dt class="col-sm-4">Name</dt>
+    <dd class="col-sm-8">@Model.Name</dd>
+    <dt class="col-sm-4">Email</dt>
+    <dd class="col-sm-8">@Model.Email</dd>
+    <dt class="col-sm-4">DOB</dt>
+    <dd class="col-sm-8">@Model.DOB.ToString("dd MMM yyyy")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id"/>
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

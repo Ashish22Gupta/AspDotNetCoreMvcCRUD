@@ -19,7 +19,8 @@ else{
                 <th>Name</th>
                 <th>Email</th>
                 <th>DOB</th>
-                <th>Action</th>
+                <th>Edit</th>
+                <th>Delete</th>
             </tr>
         </thead>
         <tbody>
@@ -31,6 +32,9 @@ else{
                 <td>@g.DOB.ToString("dd MMM yyyy")</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@g.Id" class="btn btn-secondary">Edit</a>
+                </td>
+                <td>
+                    <a asp-action="Delete" asp-route-id="@g.Id" class="btn btn-danger">Delete</a>
                 </td>
             </tr>
             }
