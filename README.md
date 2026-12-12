@@ -31,7 +31,7 @@ This project is a complete Hotel Management Guest registration system. It includ
 
 | Technology             | Purpose                                                              |
 | ---------------------- | -------------------------------------------------------------------- |
-| **C# / .NET 10**       | Backend logic and language                                           |
+| **C# / .NET 8/10**     | Backend logic and language                                           |
 | **ASP.NET Core MVC**   | Web framework (Controllers, Views, Models)                           |
 | **ADO.NET**            | Direct database communication using `SqlConnection` and `SqlCommand` |
 | **SQL Server Express** | Database engine                                                      |
@@ -48,7 +48,7 @@ If you are cloning this repository to run it on your own machine, follow these s
 - [.NET SDK](https://dotnet.microsoft.com/download) (Version 8.0 or 10.0)
 - [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
 - [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms)
-- Visual Studio Code (with C# Dev Kit extension)
+- Visual Studio Code (with C# Dev Kit extension) or Visual Studio
 
 ### Step 1: Set up the Database
 
@@ -59,7 +59,7 @@ If you are cloning this repository to run it on your own machine, follow these s
 ```sql
 -- 1) Create a new, empty database named HotelDB
 CREATE DATABASE HotelDB;
-GO -- not SQL: tells SSMS "send everything above to the server now"
+GO -- tells SSMS "send everything above to the server now"
 
 -- 2) Switch into HotelDB so the next commands run inside it
 -- (without this, the table would be created in the "master" database)
@@ -89,58 +89,61 @@ CREATE TABLE Guests (
 );
 
 -- 4) Execute the query (F5) to create the table.
-
 ```
 
 ### Step 2: Clone the Repository
 
 Open your terminal (PowerShell or Bash) and run:
 
+```bash
 git clone https://github.com/Ashish22Gupta/AspDotNetCoreMvcCRUD.git
 cd AspDotNetCoreMvcCRUD
+```
 
 ### Step 3: Update the Connection String
 
-Open the appsettings.json file and update the "DefaultConnection" with your own SQL Server details:
+Open the `appsettings.json` file and update the `DefaultConnection` with your own SQL Server details:
 
+```json
 {
-"ConnectionStrings": {
-"DefaultConnection": "Server=YOUR_SERVER_NAME;Database=HotelDB;Trusted_Connection=True;TrustServerCertificate=True;"
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SERVER_NAME;Database=HotelDB;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
 }
-}
+```
 
 ### Step 4: Install Dependencies & Run
 
 Run the following commands in your terminal:
 
+```bash
 # Restore the SQL Client NuGet package
-
 dotnet restore
 
 # Run the application
-
 dotnet run
-
-Open your browser and navigate to the URL shown in the terminal (e.g., http://localhost:5000/Guest/Index).
-
-# Project Structure
-
-AspDotNetCoreMvcCRUD/
-├── Controllers/
-│ └── GuestController.cs # Handles HTTP requests and application logic
-├── Data/
-│ └── GuestRepository.cs # Contains all ADO.NET SQL queries
-├── Models/
-│ └── Guest.cs # Defines the Guest properties and Validation attributes
-├── Views/
-│ └── Guest/
-│ ├── Register.cshtml # Create form
-│ ├── Index.cshtml # Read/List table
-│ ├── Edit.cshtml # Update form
-│ └── Delete.cshtml # Delete confirmation page
-├── appsettings.json # Database connection string
-└── Program.cs # Application entry point and Dependency Injection setup
-
 ```
 
+Open your browser and navigate to the URL shown in the terminal (e.g., `http://localhost:5000/Guest/Index`).
+
+---
+
+## 📂 Project Structure
+
+```text
+AspDotNetCoreMvcCRUD/
+├── Controllers/
+│   └── GuestController.cs      # Handles HTTP requests and application logic
+├── Data/
+│   └── GuestRepository.cs      # Contains all ADO.NET SQL queries
+├── Models/
+│   └── Guest.cs                # Defines the Guest properties and Validation attributes
+├── Views/
+│   └── Guest/
+│       ├── Register.cshtml     # Create form
+│       ├── Index.cshtml        # Read/List table
+│       ├── Edit.cshtml         # Update form
+│       └── Delete.cshtml       # Delete confirmation page
+├── appsettings.json            # Database connection string
+└── Program.cs                  # Application entry point and Dependency Injection setup
 ```
